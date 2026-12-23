@@ -1,0 +1,19 @@
+{
+  "name": "thinkvoice",
+  "version": "1.0.0",
+  "private": true,
+  "description": "생각소리 THINK VOICE - AI 기반 소셜 독서 챌린지 및 음성 지식 플랫폼",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "dev": "DEV_LOGIN=1 ADMIN_MFA=off node --disable-warning=ExperimentalWarning --watch server/index.js",
+    "demo": "DEMO_MODE=1 ADMIN_MFA=off DATA_DIR=./data-demo node --disable-warning=ExperimentalWarning server/index.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
+  }
+}
