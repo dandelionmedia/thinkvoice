@@ -12,8 +12,11 @@ export const PROVIDERS = {
   naver: { name: '네이버', auth: 'https://nid.naver.com/oauth2.0/authorize', token: 'https://nid.naver.com/oauth2.0/token' },
   kakao: { name: '카카오', auth: 'https://kauth.kakao.com/oauth/authorize', token: 'https://kauth.kakao.com/oauth/token' },
 };
-export const enabled = (p) => !!(config[p]?.id && (config[p].secret || p === 'kakao'));
-export const emailEnabled = () => !!(config.devLogin || (config.mail.resendKey && config.mail.from));
+// 공개 서버에서 체험 모드를 켜면 누구나 운영자로 들어올 수 있으므로, 실제 회원 가입은 막습니다.
+// (실제 회원의 정보가 체험용 운영자 계정에 노출되지 않도록)
+const realLoginBlocked = () => config.demo && config.production;
+export const enabled = (p) => !realLoginBlocked() && !!(config[p]?.id && (config[p].secret || p === 'kakao'));
+export const emailEnabled = () => !realLoginBlocked() && !!(config.devLogin || (config.mail.resendKey && config.mail.from));
 
 const putPending = (kind, data) => {
   run('DELETE FROM pending WHERE expires<?', Date.now());

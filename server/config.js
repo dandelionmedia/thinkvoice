@@ -13,7 +13,8 @@ const production = e.NODE_ENV === 'production';
 
 export const config = {
   port: Number(e.PORT || 3000),
-  dataDir: path.resolve(e.DATA_DIR || './data'),
+  // 공개 서버의 체험판 데이터는 하위 폴더 demo에 따로 둡니다. 실제 서비스로 바꾸면(DEMO_MODE 삭제) 빈 데이터로 시작합니다.
+  dataDir: path.resolve(e.DATA_DIR || './data', e.DEMO_MODE === '1' && production ? 'demo' : ''),
   production,
   baseUrl: (e.BASE_URL || '').replace(/\/$/, ''),
   trustProxy: e.TRUST_PROXY === '1',
