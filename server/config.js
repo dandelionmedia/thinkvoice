@@ -5,6 +5,10 @@ import path from 'node:path';
 if (fs.existsSync('.env')) process.loadEnvFile('.env');
 
 const e = process.env;
+// Windows에서도 같은 명령으로 실행되도록 npm 스크립트는 환경변수 대신 옵션을 넘깁니다.
+const flag = (f) => process.argv.includes(f);
+if (flag('--demo')) Object.assign(e, { DEMO_MODE: '1', ADMIN_MFA: 'off', DATA_DIR: e.DATA_DIR_DEMO || './data-demo' });
+if (flag('--dev')) Object.assign(e, { DEV_LOGIN: '1', ADMIN_MFA: 'off' });
 const production = e.NODE_ENV === 'production';
 
 export const config = {
@@ -24,6 +28,7 @@ export const config = {
   mail: { resendKey: e.RESEND_API_KEY, from: e.MAIL_FROM },
   googleBooksKey: e.GOOGLE_BOOKS_API_KEY,
   aladinKey: e.ALADIN_TTB_KEY,
+  yes24Key: e.YES24_API_KEY,
   anthropicKey: e.ANTHROPIC_API_KEY,
   aiModel: e.AI_MODEL || 'claude-opus-5-6',
   stt: {

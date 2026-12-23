@@ -20,7 +20,7 @@ const { basicAnalyze } = await import('../server/ai.js');
 let base, server;
 const setDay = (d, t = '10:00') => { const ms = Date.parse(`${d}T${t}:00+09:00`); clock.now = () => ms; };
 before(async () => { server = createServer().listen(0); await new Promise((r) => server.once('listening', r)); base = `http://127.0.0.1:${server.address().port}`; });
-after(() => { server.close(); server.closeAllConnections(); fs.rmSync(dir, { recursive: true, force: true }); });
+after(() => { server.close(); server.closeAllConnections(); try { fs.rmSync(dir, { recursive: true, force: true }); } catch { /* Windows는 열린 DB 파일을 지우지 못합니다. 임시 폴더라 남아도 괜찮습니다. */ } });
 
 function client() {
   let jar = {};

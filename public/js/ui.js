@@ -4,7 +4,7 @@ const COLORS = ['#1D5C4D', '#7A3E1D', '#2F4A8A', '#6B2F5B', '#3D5A1E', '#8A2F2A'
 export const cover = (b, size = '', href) => {
   const t = b.book_title || b.title || '';
   const c = COLORS[[...t].reduce((a, x) => a + x.charCodeAt(0), 0) % COLORS.length];
-  const inner = b.cover ? h`<img src="${b.cover}" alt="${t} 표지" loading="lazy">` : h`<span>${t}</span>`;
+  const inner = b.cover ? h`<img src="${b.cover}" alt="${t} 표지" loading="lazy" referrerpolicy="no-referrer">` : h`<span>${t}</span>`;
   return href ? h`<a class="cover ${size}" style="--c:${c}" href="${href}">${inner}</a>` : h`<div class="cover ${size}" style="--c:${c}">${inner}</div>`;
 };
 export const avatar = (u, size = '', link = true) => {

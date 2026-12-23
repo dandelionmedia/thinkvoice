@@ -11,7 +11,7 @@ import * as V from './voices.js';
 import * as S from './social.js';
 import * as C from './community.js';
 import * as A from './admin.js';
-import { searchBooks, pickBook } from './books.js';
+import { searchBooks, pickBook, yes24On } from './books.js';
 import { aiMode, aiUsage, monthlyReview } from './ai.js';
 import { policy, balance } from './points.js';
 
@@ -31,7 +31,7 @@ const query = (c) => Object.fromEntries(c.q);
 
 // ── 인증 ───────────────────────────────────────────────
 on('GET', '/api/config', () => ({
-  providers: Object.fromEntries(Object.keys(auth.PROVIDERS).map((p) => [p, auth.enabled(p)])), email: auth.emailEnabled(), demo: config.demo, ai: aiMode,
+  providers: Object.fromEntries(Object.keys(auth.PROVIDERS).map((p) => [p, auth.enabled(p)])), email: auth.emailEnabled(), demo: config.demo, yes24: yes24On(), ai: aiMode,
   demo_users: config.demo ? all("SELECT id, nickname, role FROM users WHERE id IN (SELECT user_id FROM auth_accounts WHERE provider='demo') ORDER BY id LIMIT 3") : [],
 }), { auth: false });
 on('POST', '/api/auth/email', (c) => auth.sendCode(c.b.email, c.ip), { auth: false });

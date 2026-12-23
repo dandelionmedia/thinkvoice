@@ -9,8 +9,8 @@
   },
   "scripts": {
     "start": "node --disable-warning=ExperimentalWarning server/index.js",
-    "dev": "DEV_LOGIN=1 ADMIN_MFA=off node --disable-warning=ExperimentalWarning --watch server/index.js",
-    "demo": "DEMO_MODE=1 ADMIN_MFA=off DATA_DIR=./data-demo node --disable-warning=ExperimentalWarning server/index.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch server/index.js --dev",
+    "demo": "node --disable-warning=ExperimentalWarning server/index.js --demo",
     "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js"
   },
   "dependencies": {

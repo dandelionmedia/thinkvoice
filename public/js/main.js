@@ -6,6 +6,15 @@ import './pages-social.js';
 import './pages-me.js';
 import './pages-admin.js';
 
+// 표지 이미지를 불러오지 못하면 책 제목이 적힌 기본 표지로 바꿉니다.
+document.addEventListener('error', (e) => {
+  const img = e.target;
+  if (img.tagName !== 'IMG' || !img.parentElement?.classList.contains('cover')) return;
+  const s = document.createElement('span');
+  s.textContent = img.alt.replace(/ 표지$/, '');
+  img.replaceWith(s);
+}, true);
+
 const MENU = [
   ['/', 'home', '내 대시보드'], ['/books', 'search', '도서 검색'], ['/library', 'book', '내 서재'], ['/calendar', 'cal', '독서 달력'], ['/record', 'mic', '생각소리 녹음'], ['/archive', 'box', '생각 보관함'], ['/report', 'chart', '월간 리포트'], null,
   ['/feed', 'people', '커뮤니티'], ['/explore', 'talk', '회원 생각 탐색'], ['/ranking', 'cup', '랭킹'], ['/challenges', 'flag', '챌린지'], null,
@@ -19,7 +28,7 @@ function shell(content) {
   const link = ([p, i, t]) => h`<a href="${p}" class="${isOn(p) && 'on'}" ${isOn(p) ? h`aria-current="page"` : ''}>${icon(i)}${t}${p === '/notifications' && badge()}</a>`;
   return h`<div class="shell"><aside class="side"><a class="brand" href="/">${logo}생각소리</a><nav aria-label="주 메뉴">${MENU.map((m) => (m ? link(m) : h`<hr>`))}${state.me.admin && h`<hr>${link(['/admin', 'gear', '관리자 센터'])}`}</nav></aside>
     <div><div class="top"><a class="brand" href="/">${logo}생각소리</a><div class="row" style="gap:0"><a class="icon" href="/explore" aria-label="회원 생각 탐색">${icon('search')}</a><a class="icon" href="/notifications" aria-label="새소식">${icon('bell')}${badge()}</a></div></div>
-    <main id="main" tabindex="-1">${content}</main></div>
+    <main id="main" tabindex="-1">${content}${state.config.yes24 && h`<p class="credit">도서 정보 제공: <a href="https://www.yes24.com" target="_blank" rel="noopener">예스24</a></p>`}</main></div>
     <nav class="bottom" aria-label="빠른 메뉴">${BOTTOM.map(([p, i, t, c]) => h`<a href="${p}" class="${c} ${isOn(p) && 'on'}">${icon(i)}${t}</a>`)}</nav></div>`;
 }
 

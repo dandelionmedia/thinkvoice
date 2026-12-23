@@ -99,4 +99,4 @@ const I = {
   stop: 'M6 6h12v12H6z', next: 'M5 4l10 8-10 8zM18 4v16', left: 'M15 5l-7 7 7 7', right: 'M9 5l7 7-7 7', down: 'M12 4v11M7 11l5 5 5-5M4 20h16', point: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM10 16V8h3a2.500 2.500 0 0 1 0 5h-3',
 };
 export const icon = (n) => raw(`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"/></svg>`);
-export const logo = raw('<svg viewBox="0 0 32 32" aria-hidden="true" fill="#FFE066"><rect x="2" y="12" width="4" height="8" rx="2"/><rect x="8" y="7" width="4" height="18" rx="2"/><rect x="14" y="3" width="4" height="26" rx="2"/><rect x="20" y="9" width="4" height="14" rx="2"/><rect x="26" y="13" width="4" height="6" rx="2"/></svg>');
+export const logo = raw('<svg viewBox="0 0 32 32" aria-hidden="true" fill="#D4B26A"><rect x="2" y="12" width="4" height="8" rx="2"/><rect x="8" y="7" width="4" height="18" rx="2"/><rect x="14" y="3" width="4" height="26" rx="2"/><rect x="20" y="9" width="4" height="14" rx="2"/><rect x="26" y="13" width="4" height="6" rx="2"/></svg>');
