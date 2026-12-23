@@ -1,0 +1,34 @@
+# Render 배포 설정 (Blueprint). 사용법: docs/배포_Render.md
+# 녹음 파일과 데이터베이스를 지워지지 않는 디스크(/var/data)에 저장합니다.
+# 디스크를 쓰려면 유료 요금제(Starter, 월 7달러 + 디스크 1GB당 0.25달러)가 필요합니다.
+services:
+  - type: web
+    name: thinkvoice
+    runtime: node
+    plan: starter
+    region: singapore          # 한국에서 가장 가까운 지역. 만든 뒤에는 바꿀 수 없습니다.
+    branch: main
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit  # main에 새 코드가 들어오면 자동으로 다시 배포
+    disk:
+      name: thinkvoice-data
+      mountPath: /var/data
+      sizeGB: 5
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data
+      - key: TRUST_PROXY
+        value: "1"
+      # ── 1단계: 공개 체험판 ──────────────────────────────
+      # 가상 데이터로 누구나 둘러볼 수 있습니다. 이 상태에서는 실제 회원 가입이 자동으로 꺼집니다.
+      # 실제 서비스를 시작할 때는 Render 대시보드에서 아래 두 값을 지우세요.
+      - key: DEMO_MODE
+        value: "1"
+      - key: ADMIN_MFA
+        value: "off"
+      # ── 키(예스24, 카카오, 네이버, 구글 등)는 여기 적지 말고 ──
+      # Render 대시보드 > thinkvoice > Environment 에서 넣습니다. 저장소가 공개라 여기 적으면 누구나 봅니다.
